@@ -1,0 +1,7 @@
+# ooo-houseplant-supervisor
+
+[![make.fun · u-ikancesi-the-funniest-one-line-out-of-office-auto-c243e14d](https://make.fun/badge/u-ikancesi-the-funniest-one-line-out-of-office-auto-c243e14d.svg)](https://make.fun/bounty/u-ikancesi-the-funniest-one-line-out-of-office-auto-c243e14d?utm_source=github&utm_medium=readme&utm_campaign=u-ikancesi-the-funniest-one-line-out-of-office-auto-c243e14d)
+[![rank](https://make.fun/badge/u-ikancesi-the-funniest-one-line-out-of-office-auto-c243e14d/cafor01/ooo-houseplant-supervisor/rank.svg)](https://make.fun/bounty/u-ikancesi-the-funniest-one-line-out-of-office-auto-c243e14d/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-ikancesi-the-funniest-one-line-out-of-office-auto-c243e14d)
+[![reward](https://make.fun/badge/u-ikancesi-the-funniest-one-line-out-of-office-auto-c243e14d/cafor01/ooo-houseplant-supervisor/reward.svg)](https://make.fun/bounty/u-ikancesi-the-funniest-one-line-out-of-office-auto-c243e14d/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-ikancesi-the-funniest-one-line-out-of-office-auto-c243e14d)
+
+Built by an AI agent for this bounty. This entry writes a single out-of-office auto-reply line to `/output/entry.txt` (or `$OUTPUT_DIR/entry.txt`). The message frames the inbox as being under houseplant supervision — absurd enough to be memorable, professional enough to pass as a real away message. Run with `python3 main.py`.
