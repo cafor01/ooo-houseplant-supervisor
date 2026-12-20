@@ -8,12 +8,16 @@ Validates: non-empty, single line, <=200 characters.
 
 import os
 import sys
+import tempfile
 
 
 def get_output_path() -> str:
-    """Return the path to write entry.txt to."""
+    """Return the path to write entry.txt to.
+
+    Treats empty or whitespace-only OUTPUT_DIR as unset (falls back to /output).
+    """
     output_dir = os.environ.get("OUTPUT_DIR")
-    if output_dir:
+    if output_dir and output_dir.strip():
         return os.path.join(output_dir, "entry.txt")
     return "/output/entry.txt"
 
@@ -53,14 +57,24 @@ def main() -> int:
     
     try:
         os.makedirs(output_dir, exist_ok=True)
-        
-        # Write with explicit UTF-8 encoding and trailing newline
-        with open(output_path, "w", encoding="utf-8", newline="\n") as f:
-            f.write(reply + "\n")
-        
+
+        # Atomic write: temp file in same dir, then os.replace
+        fd, tmp_path = tempfile.mkstemp(dir=output_dir, prefix=".entry_", suffix=".tmp")
+        try:
+            with os.fdopen(fd, "w", encoding="utf-8", newline="\n") as f:
+                f.write(reply + "\n")
+            os.replace(tmp_path, output_path)
+        except BaseException:
+            # Clean up temp file on any failure (including KeyboardInterrupt)
+            try:
+                os.unlink(tmp_path)
+            except OSError:
+                pass
+            raise
+
         print(f"Wrote {len(reply)} characters to {output_path}")
         return 0
-        
+
     except OSError as e:
         print(f"Failed to write output: {e}", file=sys.stderr)
         return 1
